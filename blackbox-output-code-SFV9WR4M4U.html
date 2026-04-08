@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friendship Shayari - Dostana Ki Baatein</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        h1 {
+            font-size: 3em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .shayari-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transform: translateY(0);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shayari-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .shayari-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #f9ca24);
+        }
+
+        .shayari-text {
+            font-size: 1.4em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            font-style: italic;
+        }
+
+        .author {
+            text-align: right;
+            color: #7f8c8d;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        .nav-buttons {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            margin: 0 10px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+
+        .random-btn {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            box-shadow: 0 5px 15px rgba(254,202,87,0.4);
+        }
+
+        .share-btn {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            box-shadow: 0 5px 15px rgba(78,205,196,0.4);
+        }
+
+        .footer {
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            margin-top: 50px;
+            padding: 20px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .shayari-card {
+                padding: 20px;
+            }
+            
+            .shayari-text {
+                font-size: 1.2em;
+            }
+        }
+
+        .heart {
+            color: #ff6b6b;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+            70% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤝 <span class="heart">दोस्ती</span> Friendship Shayari 🤝</h1>
+            <p class="subtitle">दिल से दिल तक की बातें...</p>
+        </header>
+
+        <div id="shayariContainer">
+            <!-- Shayari will be loaded here -->
+        </div>
+
+        <div class="nav-buttons">
+            <button class="btn" onclick="prevShayari()">⬅️ Previous</button>
+            <button class="btn random-btn" onclick="randomShayari()">🎲 Random</button>
+            <button class="btn" onclick="nextShayari()">Next ➡️</button>
+            <button class="btn share-btn" onclick="shareCurrent()">📱 Share</button>
+        </div>
+
+        <div class="footer">
+            <p>💕 Made with love for true friends 💕</p>
+        </div>
+    </div>
+
+    <script>
+        const shayaris = [
+            {
+                text: "दोस्ती का रंग नीला है, आसमां जैसा गहरा।<br>जितना फैले उतना और गहरा होता जाता है।",
+                author: "अज्ञात"
+            },
+            {
+                text: "दोस्त वो नहीं जो तुझे हंसाए,<br>दोस्त वो है जो तेरे आंसुओं में भी मुस्कुराहट ढूंढ ले।",
+                author: "दोस्ताना"
+            },
+            {
+                text: "दुनिया बदल जाएगी, वक्त बदल जाएगा,<br>पर दोस्तों का साथ कभी न बदलेगा।",
+                author: "यादें"
+            },
+            {
+                text: "दोस्ती एक फूल है, जो कभी न मुरझाए।<br>हर पल खिलता रहे, कभी न झुके कभी न झुके।",
+                author: "प्यार भरी"
+            },
+            {
+                text: "तेरी दोस्ती मेरी जिंदगी का वो सूरज है,<br>जो हर सुबह नई उम्मीद लेकर आता है।",
+                author: "खास दोस्त"
+            },
+            {
+                text: "दोस्तों के बिना जिंदगी अधूरी सी लगती है,<br>जैसे चाय बिना चीनी के, जैसे गाना बिना ताल के।",
+                author: "हंसी-मजाक"
+            },
+            {
+                text: "सच्चा दोस्त वही जो मुसीबत में काम आए,<br>खुशी में तो हर कोई साथ दे जाता है।",
+                author: "सच्चाई"
+            },
+            {
+                text: "दोस्ती का मतलब है एक-दूसरे का भरोसा,<br>बिना शर्त का प्यार, बिना स्वार्थ का साथ।",
+                author: "दिल से"
+            }
+        ];
+
+        let currentIndex = 0;
+
+        function displayShayari(index) {
+            const container = document.getElementById('shayariContainer');
+            const shayari = shayaris[index];
+            container.innerHTML = `
+                <div class="shayari-card">
+                    <div class="shayari-text">${shayari.text}</div>
+                    <div class="author">- ${shayari.author}</div>
+                </div>
+            `;
+        }
+
+        function nextShayari() {
+            currentIndex = (currentIndex + 1) % shayaris.length;
+            displayShayari(currentIndex);
+        }
+
+        function prevShayari() {
+            currentIndex = (currentIndex - 1 + shayaris.length) % shayaris.length;
+            displayShayari(currentIndex);
+        }
+
+        function randomShayari() {
+            currentIndex = Math.floor(Math.random() * shayaris.length);
+            displayShayari(currentIndex);
+        }
+
+        function shareCurrent() {
+            const shayari = shayaris[currentIndex];
+            const text = `💕 ${shayari.text} 💕\n\n- ${shayari.author}\n\n#FriendshipShayari #दोस्ती`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Friendship Shayari',
+                    text: text,
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('Shayari copied to clipboard! 📋');
+                });
+            }
+        }
+
+        // Initialize
+        displayShayari(currentIndex);
+
+        // Auto next every 8 seconds
+        setInterval(nextShayari, 8000);
+    </script>
+</body>
+</html>
